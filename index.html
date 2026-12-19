@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050506'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d2273b' stroke-width='3' stroke-dasharray='1 5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23d2273b'/%3E%3C/svg%3E">
 <title>B650M</title>
+<meta name="claude:search" content="B650M is a hacker-terminal style control panel simulation with a cinematic boot sequence, dot-matrix 3D globe, Bluetooth sonar radar, simulated PC link telemetry, a Matrix digital rain view, a command palette and neon themes. Everything is a harmless simulation. Similar to a sci-fi cyberdeck or hacking-movie dashboard.">
 <style>
 :root{--bg:#050506;--p:#0a0a0c;--ln:#2b1316;--r:#d2273b;--r2:#7a1521;--t:#d8d0d2;--d:#7b6f72;--g:#3ddc84}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -74,11 +75,23 @@ h1{text-shadow:0 0 14px var(--r)}
 #ub{width:min(420px,80vw)}
 #modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;place-items:center;padding:16px}#modal.on{display:grid}#modal .box{max-width:420px;background:var(--p);display:flex;flex-direction:column;gap:10px}
 @media(prefers-reduced-motion:reduce){.glint,.fw i,.glitch{animation:none}}
+
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:var(--r2);border-radius:3px}
+button{transition:.18s}button:hover:not(:disabled){border-color:var(--r);box-shadow:0 0 12px -2px var(--r)}
+.box{box-shadow:0 0 24px -12px var(--r),inset 0 0 30px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+header{background:linear-gradient(180deg,color-mix(in srgb,var(--r) 12%,transparent),transparent);border-image:linear-gradient(90deg,transparent,var(--r),transparent) 1}
+#ms{margin-left:-2px}#kb{min-height:30px;font-size:11px;color:var(--d)}
+body.crt::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6));animation:fk 6s infinite}
+@keyframes fk{0%,96%,100%{opacity:1}97%{opacity:.8}98%{opacity:1}99%{opacity:.88}}
+#mxc{height:min(70vh,560px);border:1px solid var(--ln)}
+#wm{position:fixed;right:calc(env(safe-area-inset-right) + 10px);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:85;pointer-events:none;user-select:none;font-size:11px;letter-spacing:.12em;color:var(--r);opacity:.6;text-shadow:0 0 8px var(--r)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);z-index:95;background:var(--p);border:1px solid var(--r);color:var(--r);padding:8px 14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 0 18px -4px var(--r)}#toast.on{opacity:1;transform:translate(-50%,0)}
+#pal{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;padding:12vh 14px 0;justify-content:center;align-items:flex-start}#pal.on{display:flex}#pal .box{width:min(480px,100%);background:var(--p);display:flex;flex-direction:column;gap:4px}
 </style></head><body>
 <div id="boot"><canvas id="bc"></canvas><div id="bt"></div><pre id="bl"></pre><div id="bp"><i></i></div><button id="skip" data-i="skip"></button></div>
 
 <div id="app" class="pre">
-<header><h1>B650M</h1><div class="st"><span class="dot"></span><span data-i="conn"></span></div><span class="sp"></span><span id="clk" class="lb"></span><button id="hm" data-i="home"></button><button id="fs">⛶</button></header>
+<header><h1>B650M</h1><div class="st"><span class="dot"></span><span data-i="conn"></span><span id="ms" class="lb"></span></div><span class="sp"></span><span id="clk" class="lb"></span><button id="kb" title="Ctrl/Cmd+K">⌘K</button><button id="hm" data-i="home"></button><button id="fs">⛶</button></header>
 <nav id="nav"></nav>
 <main>
 <section class="v on" id="v_term"><div class="row" id="chips"></div>
@@ -88,17 +101,19 @@ h1{text-shadow:0 0 14px var(--r)}
 <section class="v" id="v_sonar"><canvas id="sn"></canvas><div class="row" id="ft"></div><div class="box"><table id="dl"></table></div><div class="row"><button id="ble" data-i="ble"></button></div><div id="bm" class="lb"></div></section>
 <section class="v" id="v_ios"><div class="lb" data-i="sim" style="color:var(--r)"></div><div class="box" id="ii"></div><div class="row"><button id="rs" data-i="seq"></button><span class="lb" id="im"></span></div><div class="bar" id="ib"><i></i></div><pre class="box" id="il" style="flex:1;min-height:100px;font-size:11px;overflow:auto"></pre></section>
 <section class="v" id="v_pc"><div class="row"><button id="hs" data-i="hs"></button><button id="pg" data-i="ping"></button></div><canvas id="pcc"></canvas><pre class="box" id="pl" style="flex:1;min-height:80px;font-size:11px;overflow:auto"></pre></section>
+<section class="v" id="v_mx"><canvas id="mxc"></canvas><div class="lb" data-i="mxl"></div></section>
 <section class="v" id="v_ai"><div class="box" id="al" style="flex:1;overflow:auto;white-space:pre-wrap"></div><div class="row"><input id="aq" data-p="ai_ph" autocomplete="off" style="flex:1;min-width:140px"><button id="as" data-i="run"></button></div></section>
 <section class="v" id="v_set"><div class="row"><button id="sb" data-i="back"></button><span class="lb" id="crumb"></span></div><div id="sbody"></div></section>
 </main></div>
 <div id="upd"><div class="cx" id="cx"></div><div style="font-size:30px;letter-spacing:.3em;color:var(--r)">B650M</div><div id="uph" class="lb"></div><div id="up" style="font-size:44px">0%</div><div class="bar" id="ub"><i></i></div><div class="lb" data-i="upw"></div></div>
+<div id="wm">ig:_fi3lip</div><div id="toast"></div><div id="pal"><div class="box"><input id="pi" placeholder="Search views, themes, actions…" autocomplete="off"><div id="pr"></div></div></div>
 <div id="modal"><div class="box"><pre id="mg" style="white-space:pre-wrap"></pre><div class="row"><button id="inst" data-i="instl" style="display:none"></button><button id="mc" data-i="close"></button></div></div></div>
 
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],mk=(g,x,c)=>{const e=document.createElement(g);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const L={conn:['CONNECTED','POŁĄCZONO'],home:['+ Home','+ Ekran'],skip:['Skip','Pomiń'],
-m_term:['Terminal','Terminal'],m_world:['World View','Widok świata'],m_sonar:['BLE Sonar','Sonar BLE'],m_ios:['iPhone Root','iPhone Root'],m_pc:['PC Link','Łącze PC'],m_upd:['Update','Aktualizacja'],m_ai:['Assistant','Asystent'],m_set:['Settings','Ustawienia'],
+m_term:['Terminal','Terminal'],m_world:['World View','Widok świata'],m_sonar:['BLE Sonar','Sonar BLE'],m_ios:['iPhone Root','iPhone Root'],m_pc:['PC Link','Łącze PC'],m_upd:['Update','Aktualizacja'],m_ai:['Assistant','Asystent'],m_mx:['Matrix','Matrix'],m_dash:['Dashboard','Pulpit'],m_net:['Net Scan','Skan sieci'],m_tools:['Toolkit','Narzędzia'],m_game:['Vault','Sejf'],mxl:['Digital rain · press Ctrl/Cmd+K to change theme','Cyfrowy deszcz · Ctrl/Cmd+K zmienia motyw'],m_set:['Settings','Ustawienia'],
 run:['Run','Uruchom'],cancel:['Cancel','Anuluj'],ph:['type a command…','wpisz polecenie…'],wait:['waiting for action...','oczekiwanie na akcję...'],runn:['running','wykonywanie'],busy:['a command is already running','polecenie jest już w toku'],unk:['unknown command','nieznane polecenie'],canc:['-- cancelled --','-- anulowano --'],files:['file(s) listed','plik(ów) wylistowano'],dirof:['Directory of','Katalog:'],
 help:['scan       BLE sonar\nroot-ios   iPhone diagnostics (simulation)\nlink-pc    B650M workstation link\ndir        file listing\nupdate     firmware update screen\nworldview  dot-matrix globe\nclear      clear output\nhelp       this message','scan       sonar BLE\nroot-ios   diagnostyka iPhone (symulacja)\nlink-pc    łącze ze stacją B650M\ndir        lista plików\nupdate     ekran aktualizacji\nworldview  globus punktowy\nclear      wyczyść ekran\nhelp       ta pomoc'],
 boot1:['Welcome back,','Witaj ponownie,'],boot_c:['CONNECTED','POŁĄCZONO'],boot_l:['link established','łącze nawiązane'],boot_r:['ELEVATED ACCESS GRANTED','PODWYŻSZONY DOSTĘP PRZYZNANY'],boot_s:['mounting volumes','montowanie woluminów'],
@@ -110,12 +125,12 @@ ai_ph:['summary · sequence ios · note …','podsumowanie · sekwencja ios · n
 settings:['Settings','Ustawienia'],s_display:['Display','Ekran'],s_audio:['Audio/Haptics','Dźwięk/Haptyka'],s_api:['API','API'],s_system:['System','System'],s_regional:['Regional & Locale','Region i język'],s_install:['Add to Home Screen','Dodaj do ekranu głównego'],back:['Back','Wstecz'],grid:['Dot grid','Siatka punktowa'],accent:['Accent','Akcent'],snd:['Sound','Dźwięk'],hap:['Haptics','Haptyka'],url:['Endpoint URL','Adres endpointu'],key:['API key','Klucz API'],save:['Save','Zapisz'],saved:['Saved locally','Zapisano lokalnie'],apinote:['Stored only in this browser (localStorage).','Przechowywane tylko w tej przeglądarce (localStorage).'],lang:['Interface Language','Język interfejsu'],
 ios_g:['iPhone / iPad (Safari): tap Share, then Add to Home Screen, then Add.','iPhone / iPad (Safari): dotknij Udostępnij, potem Dodaj do ekranu początkowego, potem Dodaj.'],and_g:['Android (Chrome): tap ⋮, then Install app or Add to Home screen.','Android (Chrome): dotknij ⋮, potem Zainstaluj aplikację lub Dodaj do ekranu głównego.'],close:['Close','Zamknij'],instl:['Install','Zainstaluj'],
 u1:['Preparing package','Przygotowanie pakietu'],u2:['Verifying signature','Weryfikacja podpisu'],u3:['Erasing flash block','Czyszczenie bloku flash'],u4:['Writing B650M BIOS F9','Zapis BIOS B650M F9'],u5:['Rebooting','Restart'],u6:['Update complete','Aktualizacja zakończona'],upw:['Do not turn off the system','Nie wyłączaj systemu']};
-let P={grid:1,snd:0,hap:1,acc:'#d2273b',lang:'en'};
+let P={grid:1,snd:0,hap:1,acc:'#d2273b',lang:'en',crt:1};
 try{Object.assign(P,JSON.parse(localStorage.getItem('b650m')||'{}'))}catch(e){}
 const sv=()=>{try{localStorage.setItem('b650m',JSON.stringify(P))}catch(e){}},t=k=>(L[k]||[k,k])[P.lang=='pl'?1:0],pl=()=>P.lang=='pl'?1:0;
 const T=new Set(),after=(f,ms)=>{const i=setTimeout(()=>{T.delete(i);f()},ms);T.add(i);return i};
 addEventListener('pagehide',()=>T.forEach(clearTimeout));
-const app=()=>{document.documentElement.style.setProperty('--r',P.acc);document.body.classList.toggle('nogrid',!P.grid)};
+const app=()=>{document.documentElement.style.setProperty('--r',P.acc);document.body.classList.toggle('nogrid',!P.grid);document.body.classList.toggle('crt',!!P.crt)};
 let ac;const fb=()=>{if(P.hap&&navigator.vibrate)navigator.vibrate(8);if(P.snd){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=720;g.gain.value=.04;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.04)}catch(e){}}};
 const R=a=>a[Math.random()*a.length|0],hx=n=>Array.from({length:n},()=>(Math.random()*16|0).toString(16)).join(''),p2=n=>String(n).padStart(2,'0'),lg=(i,s)=>{const e=$(i);e.textContent+=s+'\n';e.scrollTop=1e9};
 const W=['bootmgr','acpi','amdgpio3','nvlddmkm','btport','usbhub3','storahci','tcpip','ndis','pci','wdf01000','b650m_cfg','agesa','sensord'],D=['C:\\B650M\\sys','C:\\B650M\\drivers','C:\\B650M\\bios','C:\\B650M\\logs','C:\\B650M\\net','C:\\B650M\\ios'],E=['sys','dll','bin','cfg','rom','log','dat'];
@@ -127,8 +142,8 @@ let cur='term',run=0,stop,hist=[],flt='all',sel=0,tgt=null,drag=0,lx,lon0=.3,lk=
 const draw={},D2R=Math.PI/180,tilt=.45,LY={arcs:1,nodes:1,grid:1};
 
 /* ---------- navigation ---------- */
-function go(id){if(id=='upd')return upd();cur=id;$$('.v').forEach(e=>e.classList.toggle('on',e.id=='v_'+id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.m==id));$$('#v_'+id+' canvas').forEach(fit)}
-['term','world','sonar','ios','pc','upd','ai','set'].forEach(m=>{const b=mk('button');b.dataset.m=m;b.dataset.i='m_'+m;b.onclick=()=>{fb();go(m)};$('#nav').append(b)});
+function go(id){if(id=='upd')return upd();xp(1);cur=id;$$('.v').forEach(e=>e.classList.toggle('on',e.id=='v_'+id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.m==id));$$('#v_'+id+' canvas').forEach(fit)}
+['dash','term','world','sonar','net','ios','pc','mx','tools','game','ai','set','upd'].forEach(m=>{const b=mk('button');b.dataset.m=m;b.dataset.i='m_'+m;b.onclick=()=>{fb();go(m)};$('#nav').append(b)});
 addEventListener('resize',()=>$$('#v_'+cur+' canvas').forEach(fit));
 setInterval(()=>{$('#clk').textContent=new Date().toLocaleTimeString(P.lang=='pl'?'pl-PL':'en-GB')},1000);
 $('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
@@ -137,20 +152,26 @@ $('#hm').onclick=()=>{$('#mg').textContent=t('ios_g')+'\n\n'+t('and_g');$('#inst
 $('#mc').onclick=()=>$('#modal').classList.remove('on');$('#inst').onclick=()=>{dip&&dip.prompt();$('#modal').classList.remove('on')};
 
 /* ---------- terminal ---------- */
-const CM={scan:'sonar','root-ios':'ios','link-pc':'pc',dir:0,update:'upd',worldview:'world',clear:0,help:0};
+const CM={scan:'sonar','root-ios':'ios','link-pc':'pc',dir:0,update:'upd',worldview:'world',matrix:'mx',netscan:'net',vault:'game',clear:0,help:0};
+const ACC=[['#d2273b','Crimson'],['#e0662c','Ember'],['#ff5d73','Rose'],['#22d3ee','Cyan'],['#3ddc84','Matrix'],['#a78bfa','Violet'],['#fbbf24','Amber']];
+const X={whoami:()=>'root [SIM]',date:()=>new Date().toString(),history:()=>hist.join('\n')||'—',
+ theme:a=>{const m=ACC.find(([,n])=>n.toLowerCase()==a);if(!m)return'themes: '+ACC.map(x=>x[1].toLowerCase()).join(', ');P.acc=m[0];sv();app();return'theme → '+m[1]},
+ crt:()=>{P.crt^=1;sv();app();return'crt '+(P.crt?'on':'off')},
+ neofetch:()=>`   ▄▄▄▄▄▄▄    root@B650M\n  █ ▄▄▄ █    ──────────────\n  █ ███ █    OS      B650M OS 9 [SIM]\n  █ ▀▀▀ █    CPU     Ryzen 7 7700X\n   ▀▀▀▀▀     GPU     RTX 4070\n             RAM     32 GB DDR5-6000\n             Uptime  ${(performance.now()/6e4).toFixed(1)} min\n             Theme   ${(ACC.find(a=>a[0]==P.acc)||[0,'Custom'])[1]}`};
 const out=s=>{const o=$('#out');o.textContent+=s+'\n';o.scrollTop=o.scrollHeight},idle=()=>{$('#wait').textContent=t('wait')};
+Object.keys(X).forEach(c=>{const o=mk('option');o.value=c;$('#cl').append(o)});
 Object.keys(CM).forEach(c=>{const b=mk('button',c);b.onclick=()=>exec(c);$('#chips').append(b);const o=mk('option');o.value=c;$('#cl').append(o)});
-function exec(raw){const c=raw.trim().toLowerCase();if(!c)return;$('#cmd').value='';fb();out('B650M> '+c);
+function exec(raw){const c=raw.trim().toLowerCase();if(!c)return;xp(2);$('#cmd').value='';fb();out('B650M> '+c);
  if(run)return out(t('busy'));
  if(c=='clear'){$('#out').textContent='';return idle()}
  if(c=='help'){out(t('help')+'\n');return idle()}
- if(!(c in CM)){out(t('unk')+': '+c+'\n');return idle()}
+ const w=c.split(/\s+/);if(X[w[0]]){out(X[w[0]](...w.slice(1))+'\n');return idle()}if(!(c in CM)){out(t('unk')+': '+c+'\n');return idle()}
  hist.push(c);stream(c)}
 function stream(c){const dur=7e3+Math.random()*2e3,t0=performance.now();let n=0;
  out(t('dirof')+' C:\\B650M\\'+c+'\n');$('#pb i').style.width=0;$('#cancel').disabled=false;$('#wait').textContent=t('runn')+': '+c;
  stop=x=>{clearInterval(run);run=0;$('#cancel').disabled=true;$('#pb i').style.width=x?0:'100%';out(x?t('canc'):'      '+n+' '+t('files')+'  '+hx(16));out('');idle();if(!x&&CM[c])after(()=>go(CM[c]),700)};
  run=setInterval(()=>{const p=(performance.now()-t0)/dur;if(p>=1)return stop(0);$('#pb i').style.width=p*100+'%';out(dl());n++},110)}
-$('#cancel').onclick=()=>run&&stop(1);$('#go').onclick=()=>exec($('#cmd').value);$('#cmd').onkeydown=e=>{if(e.key=='Enter')exec(e.target.value)};
+$('#cancel').onclick=()=>run&&stop(1);$('#go').onclick=()=>exec($('#cmd').value);let hp=0;$('#cmd').onkeydown=e=>{const i=e.target;if(e.key=='Enter'){exec(i.value);hp=hist.length}else if(e.key=='ArrowUp'&&hist.length){hp=Math.max(0,hp-1);i.value=hist[hp];e.preventDefault()}else if(e.key=='ArrowDown'){hp=Math.min(hist.length,hp+1);i.value=hist[hp]||''}else if(e.key=='Tab'){e.preventDefault();const v=i.value.toLowerCase(),m=[...Object.keys(CM),...Object.keys(X)].filter(k=>k.startsWith(v));if(v&&m.length)i.value=m[0]}};
 
 /* ---------- world view ---------- */
 const LAND=[[48,10,20,32],[58,95,20,70],[38,-100,22,30],[-12,-60,26,16],[5,20,30,22],[-25,135,12,18],[68,-45,10,18],[22,78,12,14],[36,138,6,5],[-2,115,6,12],[60,-115,10,30],[10,-80,8,10]];
@@ -230,7 +251,7 @@ const TREE={display:0,audio:0,api:0,system:{regional:0,install:0}};
 const row=(l,el)=>{const r=mk('div',null,'kv');r.append(mk('span',l),el);return r},tg=(k,fn)=>{const b=mk('button',P[k]?'ON':'OFF');b.className=P[k]?'on':'';b.onclick=()=>{P[k]=P[k]?0:1;sv();fn&&fn();renderSet()};return b};
 function sel2(opts,val,fn){const s=mk('select');opts.forEach(([v,n])=>{const o=mk('option',n);o.value=v;s.append(o)});s.value=val;s.onchange=()=>fn(s.value);return s}
 function leaf(k,e){
- if(k=='display'){e.append(row(t('grid'),tg('grid',app)),row(t('accent'),sel2([['#d2273b','Crimson'],['#e0662c','Ember'],['#ff5d73','Rose']],P.acc,v=>{P.acc=v;sv();app()})))}
+ if(k=='display'){e.append(row(t('grid'),tg('grid',app)),row('CRT',tg('crt',app)),row(t('accent'),sel2(ACC,P.acc,v=>{P.acc=v;sv();app()})))}
  else if(k=='audio')e.append(row(t('snd'),tg('snd')),row(t('hap'),tg('hap')));
  else if(k=='api'){let A={};try{A=JSON.parse(localStorage.getItem('b650m.api')||'{}')}catch(x){}const u=mk('input'),y=mk('input');u.value=A.url||'';y.value=A.key||'';y.type='password';u.placeholder='https://…';const b=mk('button',t('save')),m=mk('div',t('apinote'),'lb');b.onclick=()=>{try{localStorage.setItem('b650m.api',JSON.stringify({url:u.value.trim(),key:y.value.trim()}))}catch(x){}m.textContent=t('saved')};e.append(mk('div',t('url'),'lb'),u,mk('div',t('key'),'lb'),y,b,m)}
  else if(k=='regional')e.append(row(t('lang'),sel2([['en','English'],['pl','Polski']],P.lang,v=>{P.lang=v;sv();i18n()})));
@@ -274,7 +295,74 @@ function boot(){const B=$('#boot'),c=$('#bc'),x=c.getContext('2d'),bt=$('#bt'),b
   x.restore()}
  const q=(f,ms)=>tm.push(setTimeout(f,ms));q(()=>sh(1),2600);q(()=>sh(2),4000);q(()=>sh(3),4900);q(()=>sh(4),5800);q(end,8700);
  $('#skip').onclick=end;sh(0);raf=requestAnimationFrame(fr)}
+/* ---------- upgrades: matrix, palette, toast, shortcuts ---------- */
+const VW=['dash','term','world','sonar','net','ios','pc','mx','tools','game','ai','set','upd'],MX={c:[]};
+draw.mx=ms=>{const c=$('#mxc'),x=c.getContext('2d'),w=c.w,h=c.h,fs=14,n=Math.ceil(w/fs);if(!w)return;if(MX.c.length!=n)MX.c=Array.from({length:n},()=>Math.random()*h/fs);
+ x.globalAlpha=1;x.fillStyle='rgba(5,5,6,.13)';x.fillRect(0,0,w,h);x.font=fs+'px ui-monospace,monospace';
+ MX.c.forEach((y,i)=>{x.fillStyle=Math.random()<.04?'#fff':P.acc;x.globalAlpha=.55+Math.random()*.45;x.fillText(String.fromCharCode(0x30A0+Math.random()*96|0),i*fs,y*fs);MX.c[i]=y*fs>h&&Math.random()>.975?0:y+.5})};
+let tt;const toast=s=>{const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+const _app=app;
+function pal(o){const m=$('#pal');m.classList.toggle('on',!!o);if(o){$('#pi').value='';pr();$('#pi').focus()}}
+function pr(){const q=$('#pi').value.toLowerCase(),r=$('#pr');r.innerHTML='';
+ const it=[...VW.map(m=>['⏵ '+t('m_'+m),()=>go(m)]),...ACC.map(([v,n])=>['◐ Theme: '+n,()=>{P.acc=v;sv();app();toast('Theme → '+n)}]),['▦ Toggle CRT effect',()=>{P.crt^=1;sv();app();renderSet();toast('CRT '+(P.crt?'on':'off'))}],['⋮⋮ Toggle dot grid',()=>{P.grid^=1;sv();app();renderSet()}],['⛶ Fullscreen',()=>$('#fs').click()],['文 Language EN / PL',()=>{P.lang=P.lang=='pl'?'en':'pl';sv();i18n()}]].filter(a=>a[0].toLowerCase().includes(q));
+ it.slice(0,9).forEach((a,i)=>{const b=mk('button',a[0]);b.style.cssText='display:block;width:100%;text-align:left';if(!i)b.className='on';b.onclick=()=>{pal(0);fb();a[1]()};r.append(b)})}
+$('#pi').oninput=pr;$('#pi').onkeydown=e=>{if(e.key=='Enter'){const b=$('#pr button');b&&b.click()}if(e.key=='Escape')pal(0)};
+$('#pal').onclick=e=>{if(e.target.id=='pal')pal(0)};$('#kb').onclick=()=>pal(1);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();pal(!$('#pal').classList.contains('on'))}
+ else if(!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&/^[1-9]$/.test(e.key)&&!$('#upd').classList.contains('on')){fb();go(VW[e.key-1])}});
+setInterval(()=>$('#ms').textContent='· '+(8+Math.random()*11|0)+' ms',1500);
+/* ---------- v3: dashboard, net scan, toolkit, vault game, XP ---------- */
+const sec=(id,h)=>{const s=mk('section',null,'v');s.id='v_'+id;s.innerHTML=h;$('main').append(s);return s};
+const RK=[[0,'Script Kiddie'],[25,'Packet Sniffer'],[80,'Operator'],[200,'Netrunner'],[500,'Root'],[1000,'Ghost']];
+let XPn=0;try{XPn=+localStorage.getItem('b650m.xp')||0}catch(e){}
+const rk=()=>{let r=0;RK.forEach((a,i)=>{if(XPn>=a[0])r=i});return r};
+function xp(n){const a=rk();XPn+=n;try{localStorage.setItem('b650m.xp',XPn)}catch(e){}if(rk()>a)toast('RANK UP → '+RK[rk()][1]);dx()}
+function dx(){const e=$('#rkn');if(!e)return;const r=rk(),n=RK[r+1],b=RK[r][0];e.textContent=RK[r][1]+' · '+XPn+' XP';$('#rkb i').style.width=(n?(XPn-b)/(n[0]-b)*100:100)+'%'}
+
+/* dashboard */
+sec('dash',`<div class="box"><div id="dtm" style="font-size:clamp(32px,9vw,58px);font-weight:300;color:#eee;letter-spacing:.06em"></div><div class="lb" id="ddt"></div></div><div class="box"><div class="lb">RANK</div><div id="rkn" style="font-size:16px;color:var(--r)"></div><div class="bar" id="rkb" style="margin-top:6px"><i></i></div></div><canvas id="dc" style="height:150px"></canvas><div class="row" id="dq"></div><pre class="box" id="dlg" style="flex:1;min-height:90px;font-size:11px;overflow:auto"></pre>`);
+VW.slice(1,-1).forEach(m=>{const b=mk('button');b.dataset.i='m_'+m;b.style.cssText='flex:1 1 90px;min-height:50px';b.onclick=()=>{fb();go(m)};$('#dq').append(b)});dx();
+const DS=[['CPU',30,9],['RAM',52,3],['NET',20,16]].map(([n,v,j])=>({n,v,j,a:Array(60).fill(v)}));let dj=0;
+draw.dash=ms=>{const c=$('#dc'),x=c.getContext('2d'),w=c.w,h=c.h,rh=h/3;if(!w)return;
+ if(ms-dj>450){dj=ms;DS.forEach(s=>{s.v=Math.max(3,Math.min(97,s.v+(Math.random()-.5)*s.j*2));s.a.push(s.v);s.a.shift()})}
+ const d=new Date();$('#dtm').textContent=d.toLocaleTimeString('en-GB');$('#ddt').textContent=d.toDateString().toUpperCase()+' · UPTIME '+(performance.now()/6e4).toFixed(1)+' MIN';
+ x.clearRect(0,0,w,h);x.font='11px ui-monospace,monospace';
+ DS.forEach((s,i)=>{const y0=i*rh;x.globalAlpha=1;x.strokeStyle='#2b1316';x.strokeRect(.5,y0+.5,w-1,rh-3);x.fillStyle='#7b6f72';x.fillText(s.n+'  '+Math.round(s.v)+'%',8,y0+14);x.strokeStyle=P.acc;x.fillStyle=P.acc;x.beginPath();s.a.forEach((v,k)=>{const X=k/59*(w-2)+1,Y=y0+rh-6-(v/100)*(rh-26);k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();x.lineTo(w-1,y0+rh-6);x.lineTo(1,y0+rh-6);x.globalAlpha=.12;x.fill()})};
+const EV=['firewall: blocked 185.220.x.x','sensord: CPU temp nominal','btport: scan complete','tls: session rekeyed','agesa: microcode ok','dns: cache flushed','usb: device enumerated','ssh: handshake ok'];
+setInterval(()=>{if(cur=='dash'){const e=$('#dlg');e.textContent+=`[${new Date().toLocaleTimeString('en-GB')}] ${R(EV)}\n`;e.scrollTop=1e9;if(e.textContent.length>3000)e.textContent=e.textContent.slice(-2000)}},1400);
+
+/* net scan (simulation) */
+sec('net',`<div class="row"><button id="ns">Scan 192.168.0.0/24</button><span class="lb" id="nm"></span></div><div class="bar" id="nb"><i></i></div><div class="box" style="flex:1;overflow:auto"><table id="nt"></table></div><div class="lb">SIMULATION · no real network access</div>`);
+const HN=[['router.lan','TP-Link'],['B650M-WS','ASRock'],['iPhone-15-Pro','Apple'],['galaxy-s24','Samsung'],['smart-tv','LG'],['printer','Brother'],['nas','Synology'],['echo-dot','Amazon'],['pixel-watch','Google'],['ps5','Sony']],PO=[22,53,80,443,445,554,631,3389,8080,9100],IP=[1,50,23,31,40,60,70,81,90,102];let nr=0;
+$('#ns').onclick=()=>{if(nr)return;nr=1;fb();xp(3);$('#nt').innerHTML='';let k=0;const hs=HN.map((h,i)=>['192.168.0.'+IP[i],...h,[...new Set([R(PO),R(PO)])].join(',')]);
+ const nx=()=>{if(k>=hs.length){nr=0;$('#nm').textContent=hs.length+' hosts up';return}const r=$('#nt').insertRow();hs[k++].forEach(v=>r.insertCell().textContent=v);$('#nb i').style.width=k/hs.length*100+'%';$('#nm').textContent=k+'/'+hs.length;after(nx,380)};nx()};
+
+/* toolkit (real, client-side) */
+sec('tools',`<div class="box"><div class="lb">HASH · SHA-1 / 256 / 512</div><input id="hi" placeholder="type text…" autocomplete="off"><pre id="ho" style="white-space:pre-wrap;word-break:break-all;font-size:11px;margin-top:6px"></pre></div><div class="box"><div class="lb">PASSWORD GENERATOR</div><div class="row"><input id="pl2" type="range" min="8" max="48" value="20" style="flex:1;padding:0"><span id="pn">20</span><button id="ps" class="on">symbols</button><button id="pgn">Generate</button><button id="pcp">Copy</button></div><div id="po" style="font-size:15px;word-break:break-all;margin:6px 0;color:#fff"></div><div class="bar"><i id="pe"></i></div><div class="lb" id="pb2"></div></div><div class="box"><div class="lb">BASE64</div><input id="bi" placeholder="text or base64…" autocomplete="off"><div class="row" style="margin-top:6px"><button id="be">Encode</button><button id="bd">Decode</button></div><pre id="bo" style="white-space:pre-wrap;word-break:break-all;font-size:11px"></pre></div>`);
+const hx2=b=>[...new Uint8Array(b)].map(v=>p2(v.toString(16))).join('');
+$('#hi').oninput=async e=>{const d=new TextEncoder().encode(e.target.value);let o='';try{for(const a of['SHA-1','SHA-256','SHA-512'])o+=a+'\n'+hx2(await crypto.subtle.digest(a,d))+'\n\n'}catch(x){o='crypto unavailable'}$('#ho').textContent=o};
+const PCS='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',PSY='!@#$%^&*()-_=+[]{}?';let sy=1;
+const gp=()=>{const n=+$('#pl2').value,cs=PCS+(sy?PSY:''),p=[...crypto.getRandomValues(new Uint32Array(n))].map(v=>cs[v%cs.length]).join(''),b=Math.round(n*Math.log2(cs.length));$('#po').textContent=p;$('#pn').textContent=n;$('#pe').style.width=Math.min(100,b/1.28)+'%';$('#pb2').textContent=b+' bits · '+(b<60?'weak':b<90?'good':b<120?'strong':'excellent')};
+$('#pl2').oninput=gp;$('#pgn').onclick=()=>{fb();xp(2);gp()};$('#ps').onclick=e=>{sy^=1;e.target.className=sy?'on':'';gp()};
+$('#pcp').onclick=()=>{try{navigator.clipboard.writeText($('#po').textContent).then(()=>toast('Copied'),()=>toast('Copy blocked here'))}catch(e){toast('Copy blocked here')}};gp();
+$('#be').onclick=()=>{fb();xp(1);$('#bo').textContent=btoa(String.fromCharCode(...new TextEncoder().encode($('#bi').value)))};
+$('#bd').onclick=()=>{fb();xp(1);try{$('#bo').textContent=new TextDecoder().decode(Uint8Array.from(atob($('#bi').value.trim()),c=>c.charCodeAt(0)))}catch(e){$('#bo').textContent='invalid base64'}};
+
+/* vault breaker game */
+sec('game',`<div class="lb">VAULT BREAKER · crack the 4-digit code in 8 tries · ● right digit &amp; place · ○ right digit, wrong place</div><div class="row"><input id="gi" inputmode="numeric" maxlength="4" placeholder="0000" style="flex:1;min-width:100px"><button id="gg">Try</button><button id="gn">New vault</button></div><pre class="box" id="gl2" style="flex:1;min-height:120px;font-size:13px;overflow:auto"></pre>`);
+let gc,gt;const gnew=()=>{gc=Array.from({length:4},()=>Math.random()*10|0).join('');gt=0;$('#gl2').textContent='VAULT LOCKED. 8 attempts.\n'};
+function gtry(){const v=$('#gi').value;if(!/^\d{4}$/.test(v)||gt>=8)return;fb();gt++;let a=0,b=0;const cc=[...gc],vv=[...v];vv.forEach((d,i)=>{if(d==cc[i]){a++;cc[i]=vv[i]=null}});vv.forEach(d=>{const j=d==null?-1:cc.indexOf(d);if(j>=0){b++;cc[j]=null}});
+ const o=$('#gl2');o.textContent+=gt+'. '+v+'  '+'●'.repeat(a)+'○'.repeat(b)+'\n';$('#gi').value='';o.scrollTop=1e9;
+ if(a==4){o.textContent+='\n>> ACCESS GRANTED <<\n';xp(30);toast('Vault cracked +30 XP');gt=9}else if(gt==8)o.textContent+='\n>> LOCKED OUT. code was '+gc+'\n'}
+$('#gg').onclick=gtry;$('#gn').onclick=()=>{fb();gnew()};$('#gi').onkeydown=e=>{if(e.key=='Enter')gtry()};gnew();
+
+/* extra terminal commands */
+const FO=['The best exploit is a good password.','There is no cloud, just someone else\'s computer.','sudo make me a sandwich.','It works on my machine.','Have you tried turning it off and on again?'];
+Object.assign(X,{pass:()=>[...crypto.getRandomValues(new Uint32Array(20))].map(v=>(PCS+PSY)[v%(PCS.length+PSY.length)]).join(''),
+ calc:(...a)=>{const q=a.join('');if(!/^[\d+\-*/().%^]+$/.test(q))return'usage: calc 2*(3+4)';try{return String(Function('"use strict";return('+q.replace(/\^/g,'**')+')')())}catch(e){return'error'}},
+ rank:()=>RK[rk()][1]+' · '+XPn+' XP',fortune:()=>R(FO),uptime:()=>'up '+(performance.now()/6e4).toFixed(1)+' min'});
+Object.keys(X).forEach(c=>{if(!$('#cl option[value="'+c+'"]')){const o=mk('option');o.value=c;$('#cl').append(o)}});
 (function f(ms){draw[cur]&&draw[cur](ms);requestAnimationFrame(f)})(0);
-app();i18n();go('term');say('B650M',t('a_hi'));boot();
+app();i18n();go('dash');say('B650M',t('a_hi'));boot();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
